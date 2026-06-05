@@ -2,7 +2,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   staged: {
-    "*": "echo 1",
+    "*": "vp check --fix",
   },
   fmt: {},
   lint: {
