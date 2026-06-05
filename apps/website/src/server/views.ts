@@ -9,7 +9,7 @@ export const userDataView = dataView<UserRow>("users")({
   avatarUrl: true,
 });
 
-export type users = Entity<typeof userDataView, "users">;
+export type Users = Entity<typeof userDataView, "users">;
 
 export const postDataView = dataView<PostRow>("posts")({
   id: true,
@@ -17,7 +17,7 @@ export const postDataView = dataView<PostRow>("posts")({
   content: true,
 });
 
-export type posts = Entity<typeof postDataView, "posts">;
+export type Posts = Entity<typeof postDataView, "posts">;
 
 export const Root = {
   viewer: userDataView,

@@ -5,7 +5,7 @@ import * as schema from "../db/schema";
 import { Root, userDataView } from "./views";
 
 export { Root } from "./views";
-export type { users, posts } from "./views";
+export type { Users as users, Posts as posts } from "./views";
 
 type Context = {
   db: Database;

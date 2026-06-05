@@ -1,9 +1,9 @@
 "use client";
 
 import { useRequest, useView, view } from "react-fate";
-import type { users } from "../server/views";
+import type { Users } from "../server/views";
 
-export const UserView = view<users>()({
+export const UserView = view<Users>()({
   id: true,
   username: true,
   displayName: true,
