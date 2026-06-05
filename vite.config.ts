@@ -12,5 +12,16 @@ export default defineConfig({
   },
   run: {
     cache: true,
+    tasks: {
+      dev: {
+        command: "vp run @/website#dev",
+        dependsOn: ["@/website#typegen"],
+      },
+      deploy: {
+        command: "vp run @/website#deploy",
+        dependsOn: ["@/website#build"],
+        cache: false,
+      },
+    },
   },
 });

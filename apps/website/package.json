@@ -1,15 +1,41 @@
 {
-  "name": "website",
+  "name": "@/website",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "tsc && vp build",
-    "preview": "vp preview"
+    "dev": "waku dev",
+    "build": "waku build",
+    "start": "waku start",
+    "deploy": "wrangler deploy",
+    "typegen": "waku router typegen",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply my-waku-test-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply my-waku-test-db --remote",
+    "db:seed:local": "wrangler d1 execute my-waku-test-db --local --file ./seed.sql",
+    "db:seed:remote": "wrangler d1 execute my-waku-test-db --remote --file ./seed.sql"
+  },
+  "dependencies": {
+    "@cloudflare/vite-plugin": "catalog:",
+    "@nkzw/fate": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "^4.12.14",
+    "react": "~19.2.6",
+    "react-dom": "~19.2.6",
+    "react-fate": "catalog:",
+    "react-server-dom-webpack": "~19.2.6",
+    "waku": "1.0.0-beta.1"
   },
   "devDependencies": {
-    "typescript": "~6.0.2",
-    "vite-plus": "catalog:"
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "drizzle-kit": "catalog:",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "wrangler": "catalog:"
   }
 }

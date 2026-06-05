@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-waku-test",
+  "main": "./src/waku.server",
+  "compatibility_flags": ["nodejs_als", "nodejs_compat"],
+  "compatibility_date": "2026-06-05",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/public",
+    "html_handling": "drop-trailing-slash",
+  },
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.js", "**/*.mjs"],
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-waku-test-db",
+      "database_id": "283efd98-4fe8-4f8b-871a-9ae83c0a4d16",
+      "migrations_dir": "drizzle",
+    },
+  ],
+  "no_bundle": true,
+}
